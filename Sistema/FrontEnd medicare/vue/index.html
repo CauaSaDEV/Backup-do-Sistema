@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue Teste</title>
+    <script src="https://unpkg.com/vue@3"></script>
+  </head>
+  <body>
+    <div id="app">
+      <h2>Cadastro de produtos</h2>
+
+      <input
+        type="text"
+        v-model="nome"
+        placeholder="Digite o nome do produto"
+      />
+
+      <button @click="cadastrar">Cadastrar</button>
+
+      <br /><br />
+
+      <ul>
+        <li v-for="produto in produtos" :key="produto.nome">
+          {{ produto.nome }} - {{ produto.comprado ? "comprado" : "não comprado"
+          }}
+
+          <button @click="produto.comprado = true">Comprar</button>
+        </li>
+
+        <li v-if="produtos.length === 0">Nenhum produto na lista</li>
+      </ul>
+
+      <button @click="mostrarComprados = !mostrarComprados">
+        {{ mostrarComprados ? "Ocultar produtos comprados" : "Mostrar apenas
+        produtos comprados" }}
+      </button>
+
+      <ul v-if="mostrarComprados">
+        <li
+          v-for="produto in produtosComprados"
+          :key="'comprado-' + produto.nome"
+        >
+          {{ produto.nome }} - comprado
+        </li>
+
+        <li v-if="produtosComprados.length === 0">Nenhum produto comprado</li>
+      </ul>
+    </div>
+
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            nome: "",
+            produtos: [],
+            mostrarComprados: false,
+          };
+        },
+
+        computed: {
+          produtosComprados() {
+            return this.produtos.filter((produto) => produto.comprado);
+          },
+        },
+
+        methods: {
+          cadastrar() {
+            if (this.nome.trim() === "") return;
+
+            this.produtos.push({
+              nome: this.nome,
+              comprado: false,
+            });
+
+            this.nome = "";
+          },
+        },
+      });
+
+      app.mount("#app");
+    </script>
+  </body>
+</html>
